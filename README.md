@@ -23,7 +23,7 @@ Left out:
 
 - [x] Parent theorem `counter_correct` in `Counter.lean`, proved from its child lemmas
 - [x] Five child lemmas, all proved
-- [ ] Rust program, with unit and property tests from the lemmas and integration tests from the parent theorem
+- [x] Rust program: a property test per child lemma, and an integration test for the parent theorem
 
 Lean covers the counting logic only, not the real keyboard or terminal.
 
@@ -31,3 +31,8 @@ Lean covers the counting logic only, not the real keyboard or terminal.
 
 With [elan](https://github.com/leanprover/elan) installed, run `lake build`.
 It would warn about any `sorry`; none remain.
+
+## Run it
+
+`cargo run` starts the counter and `cargo test` runs the tests. The Rust is
+tested against the Lean statements, not proved from them.

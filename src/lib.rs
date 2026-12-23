@@ -1,4 +1,6 @@
-//! The counter's logic, translated from `Counter.lean`. No terminal code here.
+//! The counter's logic, translated from `Counter.lean`. Terminal code is in `shell`.
+
+pub mod shell;
 
 /// What the terminal can hand to the program.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
