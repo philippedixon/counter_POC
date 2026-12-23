@@ -2,7 +2,7 @@
 # The counter, top down
 
 The parent theorem `counter_correct` is proved from the child lemmas.
-Every `sorry` marks a child that is still unsolved.
+A `sorry` would mark a child that is still unsolved; none remain.
 -/
 
 namespace Counter
@@ -40,29 +40,35 @@ def step (s : State) (k : Key) : State :=
 /-- Handle key presses in order. -/
 def run (s : State) (keys : List Key) : State := keys.foldl step s
 
-/-! ## Children (unsolved) -/
+/-! ## Children -/
 
 /-- Once ended, further keys change nothing. -/
 theorem step_of_ended (s : State) (k : Key) (h : Ended s) : step s k = s := by
-  sorry
+  simp [step, h]
 
 /-- While running, space adds exactly one. -/
 theorem step_space (s : State) (h : ¬ Ended s) :
     step s .space = { s with count := s.count + 1 } := by
-  sorry
+  simp [step, h]
 
 /-- Escape always leaves the program ended. -/
 theorem step_escape (s : State) : Ended (step s .escape) := by
-  sorry
+  unfold step; split
+  · assumption
+  · exact Or.inr rfl
 
 /-- Any other key does nothing. -/
 theorem step_other (s : State) : step s .other = s := by
-  sorry
+  unfold step; split <;> rfl
 
 /-- A key press never pushes the count past the goal. -/
 theorem step_le_goal (s : State) (k : Key) (h : s.count ≤ goal) :
     (step s k).count ≤ goal := by
-  sorry
+  unfold step; split
+  · exact h
+  · rename_i e
+    have : s.count ≠ goal := fun g => e (Or.inl g)
+    cases k <;> simp <;> omega
 
 /-! ## Parent (proved from the children) -/
 

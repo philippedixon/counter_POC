@@ -22,7 +22,7 @@ Left out:
 ## Status
 
 - [x] Parent theorem `counter_correct` in `Counter.lean`, proved from its child lemmas
-- [ ] Five child lemmas, each still a `sorry`
+- [x] Five child lemmas, all proved
 - [ ] Rust program, with unit and property tests from the lemmas and integration tests from the parent theorem
 
 Lean covers the counting logic only, not the real keyboard or terminal.
@@ -30,4 +30,4 @@ Lean covers the counting logic only, not the real keyboard or terminal.
 ## Check the Lean
 
 With [elan](https://github.com/leanprover/elan) installed, run `lake build`.
-It warns once for each remaining `sorry`.
+It would warn about any `sorry`; none remain.
