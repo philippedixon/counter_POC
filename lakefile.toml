@@ -1,0 +1,5 @@
+name = "counter_poc"
+defaultTargets = ["Counter"]
+
+[[lean_lib]]
+name = "Counter"
